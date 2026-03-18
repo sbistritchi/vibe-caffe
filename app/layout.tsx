@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Dancing_Script, Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import ChatWidget from "@/components/ChatWidget";
 import Preloader from "@/components/Preloader";
 import SmoothScroll from "@/components/SmoothScroll";
 
-// 🎨 TIPOGRAFIE 100% SANS-SERIF - MODERN CLEAN
-// Plus Jakarta Sans - Sans-serif modern pentru TOATE titlurile (H1-H6)
+// 🎨 TIPOGRAFIE - Stitch Café Modern Design
+// Plus Jakarta Sans - Sans-serif modern pentru UI elements
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
@@ -19,6 +19,28 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "600", "700"],
+  display: "swap",
+});
+
+// Dancing Script - Script font pentru titluri mari (Vibe Caffe, section headers)
+const dancingScript = Dancing_Script({
+  variable: "--font-dancing-script",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Playfair Display - Serif elegant pentru subtitluri
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Poppins - Sans-serif modern pentru body
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -64,7 +86,7 @@ export default function RootLayout({
   return (
     <html lang="ro">
       <body
-        className={`${plusJakarta.variable} ${inter.variable} antialiased`}
+        className={`${plusJakarta.variable} ${inter.variable} ${dancingScript.variable} ${playfairDisplay.variable} ${poppins.variable} antialiased`}
       >
         <Preloader />
         <SmoothScroll />

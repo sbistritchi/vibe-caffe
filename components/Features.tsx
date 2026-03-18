@@ -1,171 +1,123 @@
 /**
- * ⭐ FEATURES SECTION - Bento Grid Layout (Modern Asimetric)
- * MODERNIZAT: Layout inspirat Apple cu card mare + 2 mici + scroll animations + parallax
+ * ATMOSPHERE SECTION - Pet Friendly + Work-Friendly + Image Grid
+ * Design bazat pe Stitch: Café Modern Landing Page
  */
 
 'use client';
 
 import { useScrollAnimation } from '@/lib/hooks/useScrollAnimation';
-import { useEffect, useState } from 'react';
 
 export default function Features() {
   const { elementRef, isVisible } = useScrollAnimation(0.15);
-  const [parallaxOffsets, setParallaxOffsets] = useState([0, 0, 0]);
-
-  // Efect parallax diferit pentru fiecare card
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrolled = window.scrollY;
-      const element = elementRef.current;
-      if (element) {
-        const rect = element.getBoundingClientRect();
-        const elementTop = rect.top + scrolled;
-        const baseOffset = scrolled - elementTop;
-
-        // Offset-uri diferite pentru fiecare card (parallax multi-layer)
-        setParallaxOffsets([
-          baseOffset * 0.2,  // Card mare - mai lent
-          baseOffset * 0.15, // Card mic 1 - și mai lent
-          baseOffset * 0.25  // Card mic 2 - puțin mai rapid
-        ]);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [elementRef]);
-  const features = [
-    {
-      title: 'Cafea de Specialitate',
-      description:
-        'Boabe prăjite săptămânal din plantații selectate. Simți diferența din prima înghițitură.',
-      image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop',
-      color: '#F5E6D3', // Bej cald
-    },
-    {
-      title: 'Patiserie Artizanală',
-      description:
-        'Croissante, brownies și deserturi pregătite în fiecare dimineață, cu ingrediente naturale',
-      image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&auto=format&fit=crop',
-      color: '#FFF8E7', // Crem
-    },
-    {
-      title: 'Ambient Relaxant',
-      description:
-        'WiFi gratuit, prize la masă și o atmosferă liniștită - ideal pentru lucru sau întâlniri',
-      image: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&auto=format&fit=crop',
-      color: '#D4A574', // Maro deschis
-    },
-  ];
 
   return (
-    <section className="py-24 px-6 bg-gradient-to-b from-white to-gray-50" ref={elementRef}>
+    <section
+      id="atmosphere"
+      className="py-20 px-6 overflow-hidden"
+      ref={elementRef}
+      style={{ background: '#f5f0e6' }}
+    >
       <div className="max-w-7xl mx-auto">
-        {/* 📝 TITLU SECȚIUNE */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-gray-900 mb-4">
-            De ce ne aleg <span className="text-primary">clienții</span>?
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-600 max-w-2xl mx-auto">
-            Trei ingrediente simple: cafea bună, deserturi proaspete, un loc primitor
-          </p>
-        </div>
+        {/* Section Title - Dancing Script */}
+        <h2
+          className={`text-5xl md:text-6xl text-[#5c3a21] text-center mb-16 italic transition-all duration-1000 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+          style={{ fontFamily: 'var(--font-dancing-script), cursive' }}
+        >
+          Atmosferă
+        </h2>
 
-        {/* 🎨 BENTO GRID - Card mare stânga + 2 mici dreapta */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-auto md:h-[600px]">
-          {/* 🔲 CARD MARE - Stânga (prima poziție) */}
-          <div
-            className={`features-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-700 hover:-translate-y-2 group ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-            }`}
-            style={{ backgroundColor: features[0].color }}
-          >
-            <div className="relative h-64 md:h-1/2 overflow-hidden">
-              <img
-                src={features[0].image}
-                alt={features[0].title}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                style={{
-                  transform: `translateY(${parallaxOffsets[0]}px) scale(1.1)`,
-                  transition: 'transform 0.1s ease-out'
-                }}
-              />
+        <div className="grid lg:grid-cols-2 gap-8 items-start">
+          {/* Left: Feature Cards */}
+          <div className="space-y-6">
+            {/* Pet Friendly Card */}
+            <div
+              className={`bg-[#faf8f3] rounded-2xl p-8 shadow-lg transition-all duration-700 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+              }`}
+            >
+              <div className="flex flex-col items-center text-center">
+                <div className="w-24 h-24 mb-4 flex items-center justify-center">
+                  <svg className="w-16 h-16 text-[#8b4513]" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 0 1 2.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 0 0 .322-1.672V3a.75.75 0 0 1 .75-.75 2.25 2.25 0 0 1 2.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 0 1-2.649 7.521c-.388.482-.987.729-1.605.729H14.23c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 0 0-1.423-.23H5.904m-2.154 0a48.527 48.527 0 0 0 .336 4.568.757.757 0 0 1-.755.849H2.25A.75.75 0 0 1 1.5 21V17.25a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v.075" />
+                  </svg>
+                </div>
+                <h3
+                  className="text-2xl text-[#2d1810] font-semibold mb-3"
+                  style={{ fontFamily: 'var(--font-playfair), serif' }}
+                >
+                  Prietenos cu Animalele
+                </h3>
+                <p className="text-[#5c4033] text-sm leading-relaxed">
+                  Într-o cafenea caldă și primitoare, vino cu prietenul tău blănos.
+                  Primim toate animaluțele cu brațele deschise și avem recompense speciale
+                  și boluri cu apă pentru companionii tăi cu patru lăbuțe.
+                </p>
+              </div>
             </div>
 
-            <div className="p-8 md:p-10 h-64 md:h-1/2 flex flex-col justify-center">
-              <h3 className="text-4xl font-bold text-gray-900 mb-4">
-                {features[0].title}
-              </h3>
-              <p className="text-lg text-gray-700 leading-relaxed">
-                {features[0].description}
-              </p>
+            {/* Work-Friendly Card */}
+            <div
+              className={`bg-[#faf8f3] rounded-2xl overflow-hidden shadow-lg transition-all duration-700 delay-200 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+              }`}
+            >
+              <div className="h-48 relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&h=300&fit=crop"
+                  alt="Work Friendly"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6 text-center">
+                <h3
+                  className="text-2xl text-[#2d1810] font-semibold mb-3"
+                  style={{ fontFamily: 'var(--font-playfair), serif' }}
+                >
+                  Spațiu de Lucru
+                </h3>
+                <p className="text-[#5c4033] text-sm leading-relaxed">
+                  Ai nevoie de un spațiu productiv? Cafeneaua noastră oferă WiFi gratuit,
+                  prize la fiecare masă și locuri confortabile perfecte pentru lucrul remote.
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* 📦 CONTAINER DREAPTA - 2 carduri stivuite */}
-          <div className="flex flex-col gap-6">
-            {/* 🔳 CARD MIC 1 - Sus dreapta */}
-            <div
-              className={`features-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-700 hover:-translate-y-2 group flex-1 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-              }`}
-              style={{
-                backgroundColor: features[1].color,
-                transitionDelay: isVisible ? '200ms' : '0ms'
-              }}
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={features[1].image}
-                  alt={features[1].title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  style={{
-                    transform: `translateY(${parallaxOffsets[1]}px) scale(1.1)`,
-                    transition: 'transform 0.1s ease-out'
-                  }}
-                />
-              </div>
-
-              <div className="p-6">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                  {features[1].title}
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  {features[1].description}
-                </p>
-              </div>
+          {/* Right: Image Grid */}
+          <div
+            className={`grid grid-cols-2 gap-4 transition-all duration-1000 delay-300 ${
+              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
+            }`}
+          >
+            <div className="rounded-2xl overflow-hidden h-48 relative">
+              <img
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&h=300&fit=crop"
+                alt="Cafe Interior 1"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
             </div>
-
-            {/* 🔳 CARD MIC 2 - Jos dreapta */}
-            <div
-              className={`features-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-700 hover:-translate-y-2 group flex-1 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-              }`}
-              style={{
-                backgroundColor: features[2].color,
-                transitionDelay: isVisible ? '400ms' : '0ms'
-              }}
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={features[2].image}
-                  alt={features[2].title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  style={{
-                    transform: `translateY(${parallaxOffsets[2]}px) scale(1.1)`,
-                    transition: 'transform 0.1s ease-out'
-                  }}
-                />
-              </div>
-
-              <div className="p-6">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                  {features[2].title}
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  {features[2].description}
-                </p>
-              </div>
+            <div className="rounded-2xl overflow-hidden h-48 relative">
+              <img
+                src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=400&h=300&fit=crop"
+                alt="Cafe Interior 2"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden h-48 relative">
+              <img
+                src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400&h=300&fit=crop"
+                alt="Cafe Interior 3"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden h-48 relative">
+              <img
+                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=300&fit=crop"
+                alt="Cafe Interior 4"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
             </div>
           </div>
         </div>
